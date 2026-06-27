@@ -1,0 +1,20 @@
+.vs/
+
+# Clean Architecture Template for .NET
+
+A production-ready solution template designed to accelerate the development of Web APIs in .NET using Clean Architecture principles. It enforces decoupling, maintainability, and domain-driven design guidelines.
+
+## Solution Structure
+
+The project is structured into four distinct layers following the dependency inversion principle:
+
+*   **Domain:** Contains the core enterprise logic, entities, value objects, and repository interfaces. It has zero external dependencies.
+*   **Application:** Handles the business logic, use cases, DTOs, and application interfaces. It depends exclusively on the Domain layer.
+*   **Infrastructure:** Manages external concerns and data persistence. This layer is pre-configured with **Entity Framework Core** and **SQL Server** database providers.
+*   **API:** The presentation layer and entry point of the application, responsible for handling HTTP requests, routing, and Dependency Injection bootstrapping.
+
+## Key Features
+
+*   Strict separation of concerns based on Clean Architecture.
+*   Pre-configured **SQL Server** integration via EF Core in the Infrastructure layer.
+*   Clean `Program.cs` utilizing encapsulated dependency injection extensions per layer.
