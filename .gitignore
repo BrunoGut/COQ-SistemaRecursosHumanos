@@ -1,4 +1,27 @@
+# --- Archivos de compilación de .NET ---
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bincode/
+bin/
+obj/
+
+# --- Configuración de IDEs (Visual Studio / VS Code / Rider) ---
 .vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+
+# --- Secretos y configuraciones locales (¡Clave no subir esto!) ---
+appsettings.Development.json
+*.secrets.json
+.env
+
+# --- Archivos del Sistema Operativo ---
+Thumbs.db
+.DS_Store
 
 # Clean Architecture Template for .NET
 

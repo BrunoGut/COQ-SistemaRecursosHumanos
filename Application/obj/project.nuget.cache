@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "8sm5F0yjDWU=",
+  "dgSpecHash": "wywroOc2JLs=",
   "success": true,
   "projectFilePath": "C:\\Users\\Bruno Gutierrez\\source\\repos\\TemplateCleanArchitecture\\Application\\Application.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\Bruno Gutierrez\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.10\\microsoft.extensions.dependencyinjection.abstractions.9.0.10.nupkg.sha512"
+  ],
   "logs": []
 }
