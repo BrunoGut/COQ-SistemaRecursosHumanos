@@ -1,5 +1,5 @@
-using Application.Common.Security;
 using Domain.Entities;
+using Infrastructure.Seeders;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -16,13 +16,13 @@ internal sealed class RolConfiguration : IEntityTypeConfiguration<Rol>
             .HasMaxLength(50)
             .IsRequired();
 
+        builder.Property(rol => rol.Activo)
+            .HasDefaultValue(true)
+            .IsRequired();
+
         builder.HasIndex(rol => rol.Nombre)
             .IsUnique();
 
-        builder.HasData(
-            new Rol { Id = RoleIds.Administrador, Nombre = RoleNames.Administrador },
-            new Rol { Id = RoleIds.Jefe, Nombre = RoleNames.Jefe },
-            new Rol { Id = RoleIds.Empleado, Nombre = RoleNames.Empleado },
-            new Rol { Id = RoleIds.RecursosHumanos, Nombre = RoleNames.RecursosHumanos });
+        builder.Seed();
     }
 }

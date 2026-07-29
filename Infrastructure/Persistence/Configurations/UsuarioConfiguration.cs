@@ -24,6 +24,10 @@ internal sealed class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
             .HasMaxLength(100)
             .IsRequired();
 
+        builder.Property(usuario => usuario.ImagenPerfilUrl)
+            .HasMaxLength(2048)
+            .IsRequired(false);
+
         builder.Property(usuario => usuario.PasswordHash)
             .HasMaxLength(512)
             .IsRequired();
@@ -31,6 +35,9 @@ internal sealed class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
         builder.Property(usuario => usuario.Legajo)
             .HasMaxLength(50)
             .IsRequired();
+
+        builder.Property(usuario => usuario.SectorId)
+            .IsRequired(false);
 
         builder.Property(usuario => usuario.FechaCreacion).IsRequired();
         builder.Property(usuario => usuario.FechaModificacion).IsRequired();

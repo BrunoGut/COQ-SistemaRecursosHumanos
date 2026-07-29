@@ -6,9 +6,10 @@ public class Usuario
     public string NombreUsuario { get; set; } = string.Empty;
     public string Nombre { get; set; } = string.Empty;
     public string Apellido { get; set; } = string.Empty;
+    public string? ImagenPerfilUrl { get; set; }
     public string PasswordHash { get; set; } = string.Empty;
     public string Legajo { get; set; } = string.Empty;
-    public int SectorId { get; set; }
+    public int? SectorId { get; set; }
     public Sector? Sector { get; set; }
     public bool Activo { get; set; }
     public DateTime FechaCreacion { get; set; }

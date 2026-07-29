@@ -12,6 +12,7 @@ public interface IUsuarioQueries
     Task<bool> ExistsByLegajoAsync(string legajo, int? excludingId, CancellationToken cancellationToken);
     Task<List<UsuarioListItemDto>> ListAsync(UsuarioFilter filter, CancellationToken cancellationToken);
     Task<UsuarioDetailsDto?> GetDetailsAsync(int id, CancellationToken cancellationToken);
+    Task<List<UsuarioSimpleDto>> GetActiveUsersByRoleNameAsync(string roleName, CancellationToken cancellationToken);
     Task<List<UsuarioSimpleDto>> GetActiveBossesByEmployeeAsync(int empleadoId, CancellationToken cancellationToken);
     Task<List<UsuarioSimpleDto>> GetActiveEmployeesByBossAsync(int jefeId, CancellationToken cancellationToken);
     Task<List<UsuarioSimpleDto>> GetActiveEmployeesBySectorAsync(int sectorId, CancellationToken cancellationToken);

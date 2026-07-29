@@ -13,10 +13,11 @@ internal sealed class RolQueries : IRolQueries
         _context = context;
     }
 
-    public Task<List<Rol>> ListAsync(CancellationToken cancellationToken)
+    public Task<List<Rol>> ListAsync(bool? activo, CancellationToken cancellationToken)
     {
         return _context.Roles
             .AsNoTracking()
+            .Where(rol => !activo.HasValue || rol.Activo == activo.Value)
             .OrderBy(rol => rol.Nombre)
             .ToListAsync(cancellationToken);
     }
@@ -34,5 +35,14 @@ internal sealed class RolQueries : IRolQueries
         return _context.Roles
             .AsNoTracking()
             .FirstOrDefaultAsync(rol => rol.Id == id, cancellationToken);
+    }
+
+    public Task<bool> ExistsByNombreAsync(string nombre, int? excludingId, CancellationToken cancellationToken)
+    {
+        var nombreNormalizado = nombre.Trim();
+        return _context.Roles.AnyAsync(
+            rol => rol.Nombre == nombreNormalizado
+                && (!excludingId.HasValue || rol.Id != excludingId.Value),
+            cancellationToken);
     }
 }

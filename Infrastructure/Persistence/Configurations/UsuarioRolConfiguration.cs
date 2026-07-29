@@ -14,6 +14,10 @@ internal sealed class UsuarioRolConfiguration : IEntityTypeConfiguration<Usuario
 
         builder.Property(usuarioRol => usuarioRol.FechaAsignacion).IsRequired();
 
+        builder.HasIndex(usuarioRol => usuarioRol.UsuarioId)
+            .IsUnique()
+            .HasFilter("[Activo] = 1");
+
         builder.HasOne(usuarioRol => usuarioRol.Usuario)
             .WithMany(usuario => usuario.Roles)
             .HasForeignKey(usuarioRol => usuarioRol.UsuarioId)

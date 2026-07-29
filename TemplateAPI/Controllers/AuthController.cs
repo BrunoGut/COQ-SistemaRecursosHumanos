@@ -17,6 +17,9 @@ public sealed class AuthController : ControllerBase
         _authService = authService;
     }
 
+    /// <summary>
+    /// Autentica un usuario y devuelve el token de acceso.
+    /// </summary>
     [AllowAnonymous]
     [HttpPost("login")]
     public async Task<ActionResult<LoginResponse>> Login(LoginRequest request, CancellationToken cancellationToken)
@@ -24,6 +27,9 @@ public sealed class AuthController : ControllerBase
         return Ok(await _authService.LoginAsync(request, cancellationToken));
     }
 
+    /// <summary>
+    /// Cierra la sesion del usuario autenticado.
+    /// </summary>
     [Authorize]
     [HttpPost("logout")]
     public async Task<IActionResult> Logout(CancellationToken cancellationToken)
@@ -32,6 +38,9 @@ public sealed class AuthController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>
+    /// Obtiene los datos del usuario autenticado.
+    /// </summary>
     [Authorize]
     [HttpGet("me")]
     public async Task<ActionResult<AuthenticatedUserDto>> Me(CancellationToken cancellationToken)
@@ -39,6 +48,9 @@ public sealed class AuthController : ControllerBase
         return Ok(await _authService.GetAuthenticatedUserAsync(GetUserId(), cancellationToken));
     }
 
+    /// <summary>
+    /// Cambia la contrasena del usuario autenticado.
+    /// </summary>
     [Authorize]
     [HttpPut("me/password")]
     public async Task<IActionResult> ChangeOwnPassword(ChangeOwnPasswordRequest request, CancellationToken cancellationToken)
@@ -47,6 +59,9 @@ public sealed class AuthController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>
+    /// Restablece la contrasena de un usuario como administrador.
+    /// </summary>
     [Authorize(Roles = RoleNames.Administrador)]
     [HttpPut("users/{id:int}/password")]
     public async Task<IActionResult> ResetPassword(int id, ResetPasswordRequest request, CancellationToken cancellationToken)

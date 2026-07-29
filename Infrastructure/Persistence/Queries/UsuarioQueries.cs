@@ -114,10 +114,11 @@ internal sealed class UsuarioQueries : IUsuarioQueries
                 usuario.NombreUsuario,
                 usuario.Nombre,
                 usuario.Apellido,
+                usuario.ImagenPerfilUrl,
                 usuario.Legajo,
                 usuario.Activo,
                 usuario.SectorId,
-                usuario.Sector!.Nombre,
+                usuario.Sector == null ? null : usuario.Sector.Nombre,
                 usuario.Roles
                     .Where(usuarioRol => usuarioRol.Activo && usuarioRol.Rol != null)
                     .Select(usuarioRol => usuarioRol.Rol!.Nombre)
@@ -137,10 +138,11 @@ internal sealed class UsuarioQueries : IUsuarioQueries
                 usuario.NombreUsuario,
                 usuario.Nombre,
                 usuario.Apellido,
+                usuario.ImagenPerfilUrl,
                 usuario.Legajo,
                 usuario.Activo,
                 usuario.SectorId,
-                Sector = usuario.Sector!.Nombre,
+                Sector = usuario.Sector == null ? null : usuario.Sector.Nombre,
                 Roles = usuario.Roles
                     .Where(usuarioRol => usuarioRol.Activo && usuarioRol.Rol != null)
                     .Select(usuarioRol => usuarioRol.Rol!.Nombre)
@@ -159,12 +161,29 @@ internal sealed class UsuarioQueries : IUsuarioQueries
             usuario.NombreUsuario,
             usuario.Nombre,
             usuario.Apellido,
+            usuario.ImagenPerfilUrl,
             usuario.Legajo,
             usuario.Activo,
             usuario.SectorId,
             usuario.Sector,
             usuario.Roles,
             await GetActiveBossesByEmployeeAsync(id, cancellationToken));
+    }
+
+    public Task<List<UsuarioSimpleDto>> GetActiveUsersByRoleNameAsync(string roleName, CancellationToken cancellationToken)
+    {
+        var roleNameNormalizado = roleName.Trim();
+        return _context.Usuarios
+            .AsNoTracking()
+            .Where(usuario => usuario.Activo && !usuario.EliminadoLogicamente)
+            .Where(usuario => usuario.Roles.Any(usuarioRol =>
+                usuarioRol.Activo &&
+                usuarioRol.Rol != null &&
+                usuarioRol.Rol.Nombre == roleNameNormalizado))
+            .OrderBy(usuario => usuario.Apellido)
+            .ThenBy(usuario => usuario.Nombre)
+            .Select(usuario => ToSimpleDto(usuario))
+            .ToListAsync(cancellationToken);
     }
 
     public Task<List<UsuarioSimpleDto>> GetActiveBossesByEmployeeAsync(int empleadoId, CancellationToken cancellationToken)
@@ -217,6 +236,6 @@ internal sealed class UsuarioQueries : IUsuarioQueries
 
     private static UsuarioSimpleDto ToSimpleDto(Usuario usuario)
     {
-        return new UsuarioSimpleDto(usuario.Id, usuario.NombreUsuario, usuario.Nombre, usuario.Apellido, usuario.Legajo);
+        return new UsuarioSimpleDto(usuario.Id, usuario.NombreUsuario, usuario.Nombre, usuario.Apellido, usuario.ImagenPerfilUrl, usuario.Legajo);
     }
 }

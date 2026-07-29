@@ -6,6 +6,7 @@ public interface IUsuarioCommands
 {
     Task AddAsync(Usuario usuario, IReadOnlyCollection<UsuarioRol> roles, CancellationToken cancellationToken);
     Task UpdateAsync(Usuario usuario, IReadOnlyCollection<int> activeRoleIds, int? actorUserId, DateTime utcNow, CancellationToken cancellationToken);
+    Task UpdateImagenPerfilUrlAsync(int usuarioId, string? imagenPerfilUrl, DateTime utcNow, CancellationToken cancellationToken);
     Task SetActivoAsync(int usuarioId, bool activo, DateTime utcNow, CancellationToken cancellationToken);
     Task ChangePasswordAsync(int usuarioId, string passwordHash, DateTime utcNow, CancellationToken cancellationToken);
     Task AssignRoleAsync(int usuarioId, int rolId, int? actorUserId, DateTime utcNow, CancellationToken cancellationToken);

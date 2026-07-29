@@ -23,6 +23,7 @@ internal sealed class UsuarioCommands : IUsuarioCommands
 
     public async Task UpdateAsync(Usuario usuario, IReadOnlyCollection<int> activeRoleIds, int? actorUserId, DateTime utcNow, CancellationToken cancellationToken)
     {
+        await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
         var actual = await _context.Usuarios
             .Include(item => item.Roles)
             .FirstAsync(item => item.Id == usuario.Id, cancellationToken);
@@ -35,7 +36,27 @@ internal sealed class UsuarioCommands : IUsuarioCommands
         actual.Activo = usuario.Activo;
         actual.FechaModificacion = utcNow;
 
+        var roleIds = activeRoleIds.ToHashSet();
+        if (actual.Roles.Any(usuarioRol => usuarioRol.Activo && !roleIds.Contains(usuarioRol.RolId)))
+        {
+            foreach (var usuarioRol in actual.Roles.Where(usuarioRol => !roleIds.Contains(usuarioRol.RolId)))
+            {
+                usuarioRol.Activo = false;
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+
         SyncRoles(actual, activeRoleIds, actorUserId, utcNow);
+        await _context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+    }
+
+    public async Task UpdateImagenPerfilUrlAsync(int usuarioId, string? imagenPerfilUrl, DateTime utcNow, CancellationToken cancellationToken)
+    {
+        var usuario = await _context.Usuarios.FirstAsync(item => item.Id == usuarioId, cancellationToken);
+        usuario.ImagenPerfilUrl = imagenPerfilUrl;
+        usuario.FechaModificacion = utcNow;
         await _context.SaveChangesAsync(cancellationToken);
     }
 

@@ -6,7 +6,7 @@ public sealed record CreateUsuarioRequest(
     string Apellido,
     string Password,
     string Legajo,
-    int SectorId,
+    int? SectorId,
     IReadOnlyCollection<int> RolIds);
 
 public sealed record UpdateUsuarioRequest(
@@ -14,7 +14,7 @@ public sealed record UpdateUsuarioRequest(
     string Nombre,
     string Apellido,
     string Legajo,
-    int SectorId,
+    int? SectorId,
     IReadOnlyCollection<int> RolIds,
     bool Activo);
 
@@ -34,10 +34,11 @@ public sealed record UsuarioListItemDto(
     string NombreUsuario,
     string Nombre,
     string Apellido,
+    string? ImagenPerfilUrl,
     string Legajo,
     bool Activo,
-    int SectorId,
-    string Sector,
+    int? SectorId,
+    string? Sector,
     IReadOnlyCollection<string> Roles);
 
 public sealed record UsuarioDetailsDto(
@@ -45,11 +46,14 @@ public sealed record UsuarioDetailsDto(
     string NombreUsuario,
     string Nombre,
     string Apellido,
+    string? ImagenPerfilUrl,
     string Legajo,
     bool Activo,
-    int SectorId,
-    string Sector,
+    int? SectorId,
+    string? Sector,
     IReadOnlyCollection<string> Roles,
     IReadOnlyCollection<UsuarioSimpleDto> Jefes);
 
-public sealed record UsuarioSimpleDto(int Id, string NombreUsuario, string Nombre, string Apellido, string Legajo);
+public sealed record UsuarioSimpleDto(int Id, string NombreUsuario, string Nombre, string Apellido, string? ImagenPerfilUrl, string Legajo);
+
+public sealed record GuardarUsuarioImagenPerfilRequest(string ContentType, long LongitudBytes, Func<Stream> OpenReadStream);

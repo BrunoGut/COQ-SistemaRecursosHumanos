@@ -11,6 +11,7 @@ public sealed record LoginResponse(
     string NombreUsuario,
     string Nombre,
     string Apellido,
+    string? ImagenPerfilUrl,
     string Token,
     DateTime ExpiraUtc,
     IReadOnlyCollection<string> Roles,
@@ -21,6 +22,7 @@ public sealed record AuthenticatedUserDto(
     string NombreUsuario,
     string Nombre,
     string Apellido,
+    string? ImagenPerfilUrl,
     bool Activo,
     IReadOnlyCollection<string> Roles,
     SectorBriefDto? Sector);
